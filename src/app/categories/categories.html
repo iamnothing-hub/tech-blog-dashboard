@@ -1,0 +1,71 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 bg-secondary-theme p-5">
+            @if(isEditMode){
+            <h3 class="text-center text-theme-primary">Update Categories</h3>
+            <p class="text-center mb-5">You can update categories from here...!</p>
+            }
+            @else{
+            <h3 class="text-center text-theme-primary">New Categories</h3>
+            <p class="text-center mb-5">You can add new categories from here...!</p>
+            }
+
+
+            <form #categoryFrom='ngForm' (ngSubmit)="onSubmit(categoryFrom)">
+
+                <div class="formm">
+                    <div class="col-md-10">
+                        <input type="text" name="category" ngModel #newCategory='ngModel' required
+                            class="shadow-effect col-md-10" placeholder="Add new Categories"
+                            [(ngModel)]="categoryData.category">
+                        @if(newCategory.touched && newCategory.invalid){
+                        <div class="alert alert-danger col-md-10 ">
+                            Category Field is Required
+                        </div>
+                        }
+                    </div>
+                    <button type="submit" [disabled]="categoryFrom.invalid" class="btn btn-glob col-md-2">{{isEditMode ?
+                        "Update Category" : "Add Category"}}</button>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+
+    <div class="row mt-5 mb-5">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-effect">
+                <div class="card-body">
+                    <table class="table row-border hover">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Category</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @for(category of categoryRes; track $index){
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{category.category}}</td>
+                                <td>
+                                    <button label="Update" class="btn"><span class="material-icons "
+                                            (click)="onEdit(category)">edit</span></button>
+                                    <button label="Delete" class="btn" (click)="onDelete(category.id)"><span
+                                            class="material-icons">delete</span></button>
+                                </td>
+                            </tr>
+                            }
+
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

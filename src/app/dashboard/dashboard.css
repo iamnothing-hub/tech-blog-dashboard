@@ -1,0 +1,8 @@
+.card{
+    height: 200px;
+    border: none;
+    cursor: pointer;
+}
+.icon-size{
+    font-size: larger;
+}
